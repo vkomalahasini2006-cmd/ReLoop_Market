@@ -1,33 +1,62 @@
+
 package com.reloop.entity;
+
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.LocalDateTime;
+
 @Entity
-@Table(name= "business_profiles")
+@Table(name = "business_profiles")
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class BusinessProfile {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    @JoinColumn(
+        name = "user_id",
+        nullable = false,
+        unique = true
+    )
     private User user;
-    @Column(name = "organization_name", nullable = false, length = 150)
+
+    @Column(nullable = false, length = 150)
     private String organizationName;
-    @Column(name = "business_type", length = 100)
+
+    @Column(length = 100)
     private String businessType;
-    @Enumerated(EnumType.STRING)
-    @Column(name = "verification_status")
-    private VerificationStatus verificationStatus = VerificationStatus.PENDING;
-    @Column(name = "service_area")
+
+    @Column(length = 255)
     private String serviceArea;
-    @Column(name = "verification_notes")
-    private String verificationNotes;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "verified_by")
-    private User verifiedBy;
-    @Column(name = "verified_at")
-    private LocalDateTime verifiedAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    @Builder.Default
+    private VerificationStatus verificationStatus =
+            VerificationStatus.PENDING;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(nullable = false)
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }
