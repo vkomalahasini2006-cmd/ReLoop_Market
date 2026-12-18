@@ -1,6 +1,7 @@
 
 package com.reloop.entity;
 
+<<<<<<< HEAD
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,6 +17,17 @@ import java.time.LocalDateTime;
         )
     }
 )
+=======
+import java.time.LocalDateTime;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "business_profiles")
+>>>>>>> 270f67ee86ea9380420433d1bfd609fd27913cd0
 @Getter
 @Setter
 @NoArgsConstructor
@@ -41,9 +53,12 @@ public class BusinessProfile {
     @Column(name = "business_type", length = 100)
     private String businessType;
 
+<<<<<<< HEAD
     @Column(name = "tax_id", nullable = false, unique = true, length = 30)
     private String taxId;
 
+=======
+>>>>>>> 270f67ee86ea9380420433d1bfd609fd27913cd0
     @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", nullable = false, length = 30)
     @Builder.Default
@@ -56,6 +71,7 @@ public class BusinessProfile {
     private String verificationNotes;
 
     @ManyToOne(fetch = FetchType.LAZY)
+<<<<<<< HEAD
     @JoinColumn(name = "verified_by_admin_id")
     private User verifiedByAdmin;
 
@@ -80,3 +96,17 @@ public class BusinessProfile {
         updatedAt = LocalDateTime.now();
     }
 }
+=======
+    @JoinColumn(name = "verified_by")
+    private User verifiedBy;
+
+    @Column(name = "verified_at", insertable = false, updatable = false)
+    private LocalDateTime verifiedAt;
+
+    @Column(name = "created_at", insertable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private LocalDateTime updatedAt;
+}
+>>>>>>> 270f67ee86ea9380420433d1bfd609fd27913cd0

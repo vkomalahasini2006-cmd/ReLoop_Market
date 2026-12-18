@@ -52,6 +52,14 @@
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-mail</artifactId>
 </dependency>
+<<<<<<< HEAD
+=======
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+	</dependencies>
+>>>>>>> 270f67ee86ea9380420433d1bfd609fd27913cd0
 
         <!-- MySQL -->
         <dependency>
