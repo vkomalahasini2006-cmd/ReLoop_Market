@@ -2,7 +2,7 @@
 package com.reloop.security;
 
 import java.io.IOException;
-
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -76,7 +76,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
 
-        } catch (JwtException | IllegalArgumentException exception) {
+        } catch (JwtException | IllegalArgumentException |
+                UsernameNotFoundException exception) {
+
             SecurityContextHolder.clearContext();
         }
 

@@ -7,7 +7,15 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "business_profiles")
+@Table(
+    name = "business_profiles",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uq_business_profiles_tax_id",
+            columnNames = "tax_id"
+        )
+    }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,25 +35,37 @@ public class BusinessProfile {
     )
     private User user;
 
-    @Column(nullable = false, length = 150)
+    @Column(name = "organization_name", nullable = false, length = 150)
     private String organizationName;
 
-    @Column(length = 100)
+    @Column(name = "business_type", length = 100)
     private String businessType;
 
-    @Column(length = 255)
-    private String serviceArea;
+    @Column(name = "tax_id", nullable = false, unique = true, length = 30)
+    private String taxId;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @Column(name = "verification_status", nullable = false, length = 30)
     @Builder.Default
-    private VerificationStatus verificationStatus =
-            VerificationStatus.PENDING;
+    private VerificationStatus verificationStatus = VerificationStatus.PENDING;
 
-    @Column(nullable = false, updatable = false)
+    @Column(name = "service_area", length = 255)
+    private String serviceArea;
+
+    @Column(name = "verification_notes", columnDefinition = "TEXT")
+    private String verificationNotes;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "verified_by_admin_id")
+    private User verifiedByAdmin;
+
+    @Column(name = "verified_at")
+    private LocalDateTime verifiedAt;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
     @PrePersist

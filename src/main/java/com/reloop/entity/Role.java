@@ -1,7 +1,9 @@
+
 package com.reloop.entity;
 
 public enum Role {
-	SUPPLIER,
+    SUPPLIER,
     BUYER,
+    ADMIN,
     VERIFIER
 }
